@@ -1,0 +1,313 @@
+
+/* Main page */
+
+.exercise-library {
+  padding-bottom: 40px;
+}
+
+/* Summary cards */
+
+.library-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin: 28px 0;
+}
+
+.summary-card {
+  background: #191923;
+  border: 1px solid #2c2b38;
+  border-radius: 13px;
+  padding: 20px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  transition: border-color 0.2s ease;
+}
+
+.summary-card:hover {
+  border-color: #9275f5;
+}
+
+.summary-card strong {
+  font-size: 27px;
+  font-weight: 700;
+  color: #ad96ff;
+}
+
+.summary-card span {
+  color: #9998ad;
+  font-size: 13px;
+}
+
+/* Search and filters */
+
+.library-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.library-search,
+.library-filter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  background: #191923;
+  border: 1px solid #302f3d;
+  border-radius: 10px;
+
+  padding: 0 14px;
+  color: #a995ff;
+}
+
+.library-search {
+  flex: 1;
+  min-width: 220px;
+  height: 46px;
+}
+
+.library-search input {
+  background: transparent;
+  border: none;
+  outline: none;
+
+  color: #e8e6f0;
+  width: 100%;
+  font-size: 13px;
+}
+
+.library-search input::placeholder {
+  color: #77768b;
+}
+
+.library-filter {
+  min-width: 160px;
+  height: 46px;
+}
+
+.library-filter select {
+  background: transparent;
+  border: none;
+  outline: none;
+
+  color: #e8e6f0;
+  width: 100%;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.library-filter select option {
+  background: #191923;
+  color: white;
+}
+
+.reset-filters {
+  height: 46px;
+  width: 46px;
+
+  display: grid;
+  place-items: center;
+
+  background: #191923;
+  border: 1px solid #302f3d;
+  border-radius: 10px;
+
+  color: #a995ff;
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.reset-filters:hover {
+  background: #29233e;
+  border-color: #9275f5;
+}
+
+/* Exercise grid */
+
+.exercise-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+}
+
+/* Individual exercise card */
+
+.exercise-card {
+  background: #191923;
+  border: 1px solid #2c2b38;
+  border-radius: 14px;
+  padding: 20px;
+
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.exercise-card:hover {
+  border-color: #9275f5;
+  transform: translateY(-3px);
+}
+
+.exercise-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 23px;
+}
+
+.exercise-card-icon {
+  width: 42px;
+  height: 42px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 11px;
+  background: #29233e;
+  color: #a991ff;
+}
+
+/* Difficulty labels */
+
+.difficulty {
+  font-size: 11px;
+  padding: 6px 9px;
+  border-radius: 6px;
+}
+
+.difficulty.beginner {
+  color: #74d9ad;
+  background: #19372e;
+}
+
+.difficulty.intermediate {
+  color: #e7bd73;
+  background: #393020;
+}
+
+.difficulty.advanced {
+  color: #f18a91;
+  background: #3b242a;
+}
+
+/* Exercise information */
+
+.exercise-card h3 {
+  color: #f1eff8;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.movement-label {
+  color: #9694aa;
+  font-size: 13px;
+  margin-bottom: 22px;
+}
+
+/* Card footer */
+
+.exercise-card-footer {
+  border-top: 1px solid #302f3d;
+  padding-top: 14px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+
+  color: #aaa8bc;
+  font-size: 11px;
+}
+
+/* Loading, error and empty states */
+
+.library-message {
+  min-height: 160px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+
+  padding: 30px;
+  text-align: center;
+
+  color: #aaa8bc;
+  background: #191923;
+  border: 1px solid #2c2b38;
+  border-radius: 12px;
+}
+
+.library-message.error {
+  color: #ff8585;
+}
+
+.loading-icon {
+  color: #a995ff;
+  animation: spin 1.2s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.retry-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 9px 14px;
+  margin-top: 8px;
+
+  background: #29233e;
+  color: #c3b4ff;
+
+  border: 1px solid #55447f;
+  border-radius: 8px;
+
+  cursor: pointer;
+}
+
+.retry-button:hover {
+  background: #393052;
+}
+
+/* Responsive layout */
+
+@media (max-width: 1000px) {
+  .exercise-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .exercise-grid,
+  .library-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .library-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .library-search,
+  .library-filter {
+    width: 100%;
+  }
+
+  .reset-filters {
+    width: 100%;
+  }
+}
