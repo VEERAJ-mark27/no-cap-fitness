@@ -1,13 +1,15 @@
+
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
+
 from app.services.personal_response_service import update_personal_response
 from app.database.session import get_db
+from app.models.exercise import Exercise
 from app.models.workout_exercise import WorkoutExercise
 from app.models.performance import Performance
 from app.models.feedback import Feedback
 from app.models.personal_response import PersonalResponse
-from app.schemas.personal_response import PersonalResponseSchema
 
 from app.schemas.training_log import (
     PerformanceCreate,
@@ -15,7 +17,6 @@ from app.schemas.training_log import (
     FeedbackCreate,
     FeedbackResponse,
 )
-
 
 router = APIRouter(
     prefix="/workout-exercises",
@@ -121,17 +122,13 @@ def create_feedback(
 
     try:
         db.add(feedback)
-
-        # Make the new feedback available to the aggregation query.
         db.flush()
 
-        # Recalculate aggregate for this exercise.
         update_personal_response(
             db,
             workout_exercise.exercise_id
         )
 
-        # Save feedback and aggregate together.
         db.commit()
         db.refresh(feedback)
 
@@ -171,22 +168,41 @@ def get_feedback(
 
     return feedback
 
-@router.get(
-    "/exercises/{exercise_id}/personal-response",
-    response_model=PersonalResponseSchema
-)
+
+# ---------------- PERSONAL EXERCISE RESPONSE ----------------
+
+@router.get("/exercises/{exercise_id}/personal-response")
 def get_personal_response(
     exercise_id: int,
     db: Session = Depends(get_db)
 ):
+    exercise = db.query(Exercise).filter(
+        Exercise.id == exercise_id
+    ).first()
+
+    if exercise is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Exercise not found"
+        )
+
     response = db.query(PersonalResponse).filter(
         PersonalResponse.exercise_id == exercise_id
     ).first()
 
-    if not response:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="No personal response data available for this exercise"
-        )
+    if response is None:
+        return {
+            "exercise_id": exercise_id,
+            "sessions_count": 0,
+            "average_stimulus": None,
+            "average_form_confidence": None,
+            "average_effectiveness": None
+        }
 
-    return response
+    return {
+        "exercise_id": exercise_id,
+        "sessions_count": response.sessions_count,
+        "average_stimulus": response.average_stimulus,
+        "average_form_confidence": response.average_form_confidence,
+        "average_effectiveness": response.average_effectiveness
+    }
