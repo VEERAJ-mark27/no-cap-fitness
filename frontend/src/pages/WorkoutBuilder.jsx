@@ -28,6 +28,7 @@ function WorkoutBuilder() {
 
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [deletingId, setDeletingId] = useState(null);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
@@ -130,7 +131,6 @@ function WorkoutBuilder() {
       await api.post("/workouts/", payload);
 
       setSuccess("Workout saved successfully!");
-
       setSelectedExercises([]);
       setNotes("");
 
@@ -143,6 +143,35 @@ function WorkoutBuilder() {
       );
     } finally {
       setSaving(false);
+    }
+  };
+
+  const deleteWorkout = async (workoutId) => {
+    const confirmed = window.confirm(
+      `Are you sure you want to delete Workout #${workoutId}? This action cannot be undone.`
+    );
+
+    if (!confirmed) return;
+
+    try {
+      setDeletingId(workoutId);
+      setError("");
+      setSuccess("");
+
+      await api.delete(`/workouts/${workoutId}`);
+
+      setWorkouts((previous) =>
+        previous.filter((workout) => workout.id !== workoutId)
+      );
+
+      setSuccess(`Workout #${workoutId} deleted successfully.`);
+    } catch (err) {
+      console.error("Workout deletion error:", err);
+      setError(
+        err.response?.data?.detail || "Unable to delete workout."
+      );
+    } finally {
+      setDeletingId(null);
     }
   };
 
@@ -357,7 +386,24 @@ function WorkoutBuilder() {
                   <h3>{workout.muscle_group}</h3>
                   <p>{workout.date}</p>
                 </div>
-                <span>Workout #{workout.id}</span>
+
+                <div className="saved-workout-actions">
+                  <span>Workout #{workout.id}</span>
+
+                  <button
+                    className="remove-exercise"
+                    onClick={() => deleteWorkout(workout.id)}
+                    disabled={deletingId === workout.id}
+                    title="Delete workout"
+                    aria-label={`Delete workout ${workout.id}`}
+                  >
+                    {deletingId === workout.id ? (
+                      <RefreshCw size={17} className="loading-icon" />
+                    ) : (
+                      <Trash2 size={17} />
+                    )}
+                  </button>
+                </div>
               </div>
             ))}
           </div>
