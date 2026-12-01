@@ -4,6 +4,7 @@ import ExerciseLibrary from "./pages/ExerciseLibrary";
 import WorkoutLogger from "./pages/WorkoutLogger";
 import WorkoutBuilder from "./pages/WorkoutBuilder";
 import ExerciseIntelligence from "./pages/ExerciseIntelligence";
+import KnowledgeLibrary from "./pages/KnowledgeLibrary";
 import {
   LayoutDashboard,
   Dumbbell,
@@ -287,7 +288,9 @@ function App() {
           <WorkoutLogger />
         ) : activePage === "Exercise Intelligence" ? (
           <ExerciseIntelligence />
-        ) :  ( 
+        ) : activePage === "Knowledge Library" ? (
+          <KnowledgeLibrary />
+        ) : ( 
           <div className="placeholder-page">
             <div className="placeholder-icon"><Brain size={30} /></div>
             <h2>{activePage}</h2>
