@@ -1,4 +1,5 @@
-
+from app.api.knowledge_library import router as knowledge_router
+from app.models import knowledge_resource
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
@@ -55,7 +56,7 @@ app.include_router(exercise_router)
 app.include_router(workout_router)
 app.include_router(training_logs_router)
 app.include_router(recommendation_router)
-
+app.include_router(knowledge_router)
 
 @app.get("/")
 def home():
